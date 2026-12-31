@@ -6,94 +6,73 @@
 
 ---
 
-## 🚀 Overview
+## 📁 Repository Structure
 
-DocIntel is an AI-powered document intelligence platform designed to simplify how users interact with PDF documents. It extracts meaningful information, generates summaries, and helps users understand large and complex documents efficiently.
+```text
+cortex_docintel_vr/
+├── frontend/                   # Next.js 16 + React 19 + Tailwind CSS v4 web app
+│   ├── app/                    # App Router pages (Home, Dashboard, Tools, Chat, Summarizer, etc.)
+│   ├── components/             # Shared UI components (Navbar, Sidebar, Toolcard, UploadBox)
+│   ├── lib/api.ts              # Centralized API client (defaults to http://localhost:8000/api/v1)
+│   ├── .env.example
+│   └── package.json
+├── backend/                    # FastAPI Python backend package skeleton
+│   ├── app/
+│   │   ├── api/v1/router.py    # API router (documents, qa, summary, extraction, comparison)
+│   │   ├── db/session.py       # SQLAlchemy session configuration
+│   │   ├── models/document.py  # Document ORM model
+│   │   └── schemas/            # Pydantic request/response schemas (qa, summary)
+│   ├── .env.example
+│   └── requirements.txt
+├── database/                   # SQLite & PostgreSQL database assets
+│   ├── docintel.db             # Pre-seeded SQLite database
+│   ├── sql/                    # schema_sqlite.sql, schema_postgres.sql, seed_data.sql
+│   ├── python_models/          # SQLAlchemy ORM models & DB connector
+│   ├── scripts/init_db.py      # Database initialization script
+│   ├── docs/DATABASE_DESIGN.md # Data dictionary & Mermaid ER diagram
+│   └── README.md
+├── .gitignore
+├── railpack.json
+└── README.md
+```
 
-The platform transforms traditional PDF reading into an intelligent and efficient experience.
+---
+
+## ⚡ Quick Start
+
+### Frontend (Next.js)
+```bash
+cd frontend
+cp .env.example .env.local
+npm install
+npm run dev
+```
+The frontend runs at `http://localhost:3000`.
+
+### Backend (FastAPI — setup)
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate   # On Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+> **Note:** Endpoint handlers (`backend/app/api/v1/endpoints/`) and `main.py` are not yet implemented in this repository. The client-side **PDF Splitter** (`/split-pdf`) works directly in the browser without a backend.
+
+### Database
+See [database/README.md](database/README.md) for SQLite initialization and PostgreSQL deployment instructions.
+
+---
 
 ## ✨ Key Features
 
-- 📑 **PDF Processing:** Upload and process PDF documents.
-- 🔍 **Data Extraction:** Extract meaningful information from documents.
-- 🧠 **AI-Powered Summarization:** Generate concise summaries of lengthy PDFs.
-- 📚 **Document Understanding:** Simplify complex document content.
-- ⚡ **Time Efficiency:** Reduce manual document-reading efforts.
-- 🔐 **Privacy-Focused Architecture:** Designed with document privacy and secure processing in mind.
+- **PDF Splitter (Working Client-Side):** Split PDFs into custom page ranges directly in the browser using `pdf-lib`.
+- **Dashboard & Tools Explorer:** Search and filter AI document tools in a unified brown & cream workspace.
+- **UI Ready for Backend Integration:** Summarizer, Data Extraction, Document Comparison, Chat with PDF, Key Points, Flashcards, and Quiz Generator wired to `frontend/lib/api.ts`.
+- **Database Architecture:** Complete SQLite and PostgreSQL schemas with JSONB/pgvector readiness for RAG.
 
-## 🎯 Use Cases
+---
 
-| Industry | Application |
-|---|---|
-| Education | Research papers, notes and academic PDFs |
-| Healthcare | Medical documentation analysis |
-| Legal | Contracts and legal document review |
-| Corporate | Business reports and documentation |
-| Finance | Financial reports and statements |
-| Research | Scientific papers and technical documents |
-
-## 🏗️ System Architecture
-
-```text
-          USER
-            |
-            v
-     PDF DOCUMENT UPLOAD
-            |
-            v
-     DOCUMENT PROCESSING
-            |
-            v
-       TEXT EXTRACTION
-            |
-            v
-      INTELLIGENCE ENGINE
-            |
-       +----+-----+
-       |          |
-       v          v
- DATA EXTRACTION  SUMMARIZATION
-       |          |
-       +----+-----+
-            |
-            v
-      STRUCTURED OUTPUT
-            |
-            v
-        USER RESULTS
-```
-
-## 🛠️ Technology Stack
-
-The technology stack is based on the actual implementation and can be updated as development evolves.
-
-- **Artificial Intelligence:** AI-powered document analysis
-- **Document Processing:** PDF text extraction
-- **Backend:** API-based processing architecture
-- **Frontend:** Interactive user interface
-- **Deployment:** Local / server-based execution
-
-## 💡 Project Objectives
-
-1. Automate PDF information extraction.
-2. Reduce the time required to understand lengthy documents.
-3. Generate meaningful and readable summaries.
-4. Improve document-based productivity.
-5. Build an extensible document intelligence platform.
-
-## 🔮 Future Enhancements
-
-- Retrieval-Augmented Generation (RAG)
-- Chat with PDF
-- Multi-document intelligence
-- Semantic search
-- Multilingual document processing
-- OCR for scanned documents
-- Advanced document analytics
-- Enterprise document management
-- Role-based access control
-
-## 👥 Project Team & Responsibilities
+## 👥 Project Team
 
 | Member Name | Project Role |
 |---|---|
@@ -101,31 +80,8 @@ The technology stack is based on the actual implementation and can be updated as
 | **Saud Rana** | Project Operator |
 | **Rutvi Patel** | Project Operator |
 
-### Team Leadership
-
-- **Project Head:** Heli Patel
-- **Project Operators:** Saud Rana and Rutvi Patel
-
-**Organization:** Cortex Intelligence and Technologies
-
-## 👨‍💻 Developed By
-
-**Cortex Intelligence and Technologies**
-
-Building intelligent solutions through Artificial Intelligence, Machine Learning, and Advanced Technologies.
-
-- **Product:** DocIntel
-- **Category:** AI / Document Intelligence
-- **Project Status:** Working Demo Ready
-
 ---
 
 ## 📜 License
 
-Copyright © 2026 Cortex Intelligence and Technologies.
-
-All rights reserved. Unauthorized commercial redistribution or reproduction is prohibited without permission.
-
----
-
-⭐ If you find DocIntel interesting, stay connected with Cortex Intelligence and Technologies for future updates.
+Copyright © 2026 Cortex Intelligence and Technologies. All rights reserved.

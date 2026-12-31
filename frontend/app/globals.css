@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* DOCINTEL - Brown & Cream Design Tokens */
+
+:root {
+  --background: #f5efe6;
+  --foreground: #38271d;
+  --brown: #60432f;
+  --dark-brown: #302219;
+  --accent-brown: #765139;
+  --light-brown: #a77b55;
+  --cream: #f5efe6;
+  --soft-cream: #fbf8f2;
+  --beige: #efe6da;
+  --surface-alt: #ede1d2;
+  --border: #d8c5b0;
+  --muted: #806d5c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Text selection */
+::selection {
+  background: #cbb49b;
+  color: #302219;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a88b70;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brown);
+}
+
+/* Controls */
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+input,
+textarea,
+select {
+  color: var(--foreground);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a18e7b;
+}
+
+a {
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* One-time preview card answer reveal */
+@keyframes answerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.answer-reveal {
+  animation: answerReveal 0.65s ease-out 0.35s 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .answer-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
