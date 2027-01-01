@@ -1,0 +1,44 @@
+services:
+  api-1:
+    build: .
+    container_name: docintel-api-1
+    env_file:
+      - .env
+    environment:
+      - PORT=8000
+      - WORKERS=2
+      - UPLOAD_DIR=/app/uploads
+    volumes:
+      - docintel_uploads:/app/uploads
+      - docintel_data:/app/data
+    restart: unless-stopped
+
+  api-2:
+    build: .
+    container_name: docintel-api-2
+    env_file:
+      - .env
+    environment:
+      - PORT=8000
+      - WORKERS=2
+      - UPLOAD_DIR=/app/uploads
+    volumes:
+      - docintel_uploads:/app/uploads
+      - docintel_data:/app/data
+    restart: unless-stopped
+
+  load-balancer:
+    image: nginx:1.27-alpine
+    container_name: docintel-lb
+    ports:
+      - "8000:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api-1
+      - api-2
+    restart: unless-stopped
+
+volumes:
+  docintel_uploads:
+  docintel_data:
