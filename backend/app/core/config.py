@@ -7,6 +7,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+_LOCAL_REPO_DB = (BASE_DIR / ".." / "database" / "docintel.db").resolve()
+_DEFAULT_DB_PATH = _LOCAL_REPO_DB if _LOCAL_REPO_DB.parent.exists() else (BASE_DIR / "data" / "docintel.db")
 
 
 class Settings(BaseSettings):
@@ -39,7 +41,7 @@ class Settings(BaseSettings):
     rate_limit_window_seconds: int = 60
 
     # Database (SQLite local default, PostgreSQL supported via env)
-    database_url: str = f"sqlite:///{(BASE_DIR / '..' / 'database' / 'docintel.db').resolve()}"
+    database_url: str = f"sqlite:///{_DEFAULT_DB_PATH.as_posix()}"
 
     # Storage
     upload_dir: Path = BASE_DIR / "uploads"

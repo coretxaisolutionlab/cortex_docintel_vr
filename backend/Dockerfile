@@ -14,9 +14,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application code
 COPY app ./app
 
-# Create non-root user and writable uploads directory
+# Create non-root user and writable uploads/data directories
 RUN useradd --create-home --shell /bin/bash appuser \
-    && mkdir -p /app/uploads \
+    && mkdir -p /app/uploads /app/data \
     && chown -R appuser:appuser /app
 
 USER appuser
